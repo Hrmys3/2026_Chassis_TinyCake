@@ -59,8 +59,9 @@ public:
     void GetGimbalCmd(uint32_t ID, uint8_t data[8]);
 
 
-
+#ifdef CHASSIS_ONLY
     cRemote rc = cRemote(&huart3, RC_FRAME_LENGTH, DMA_CPLT_IT); //遥控器对象
+#endif
 
     PidC yaw_pid = PidC(5.0f, 0.0f, 0.1f);
 
@@ -103,15 +104,15 @@ private:
     friend struct PowerObj;
 
     bool    online_        = false; //电机是否在线
-    bool    gimbal_online_ = false; //云台是否在线
+    bool    gimbal_online_ = false; //云台是否在线0
     uint8_t gimbal_rc_s    = 0;     //云台遥控器模式数据
     int32_t times_         = 0;
     bool    speed_updating = false;
-    int16_t mode           = 0; //模式选择：跟随 or 小陀螺
+    int16_t chassis_motion_mode_           = 0; //模式选择：跟随 or 小陀螺
 
     void ChassisUpdate();
-    void UpdateAcc();
-    void UpdateVel();
+    void UpdateTargetAcc();
+    void UpdateTargetVel();
     void SolveForwardKinematics();
     void SolveInverseKinematics();
     void setMotorsCur(int16_t c0, int16_t c1, int16_t c2, int16_t c3);

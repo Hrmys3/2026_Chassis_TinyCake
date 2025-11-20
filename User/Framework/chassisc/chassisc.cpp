@@ -16,16 +16,16 @@ void ChassisC::GetGimbalCmd(uint32_t ID, uint8_t data[8])
         int16_t vx       = (int16_t)(data[0] << 8) | data[1];
         int16_t vy       = (int16_t)(data[2] << 8) | data[3];
         yaw_agl          = (float)(int16_t)((data[4] << 8) | data[5]);
-        mode             = (int8_t)data[6];
+        chassis_motion_mode_             = (int8_t)data[6];
         gimbal_online_   = (bool)data[7];
         rc_target_vel[X] = (float)vx / 6.6f * 3.0f / 100.0f;
         rc_target_vel[Y] = (float)vy / 6.6f * 3.0f / 100.0f;
         yaw_pid.SetTarget(0.0f, PID_POSITIONAL);
-        if (mode == 3)
+        if (chassis_motion_mode_ == 3)
         {
             rc_target_vel[Z] = yaw_pid.UpdateOutput(yaw_agl);
         }
-        else if (mode == 2)
+        else if (chassis_motion_mode_ == 2)
         {
             rc_target_vel[Z] = 100.0f;
         }
@@ -165,7 +165,7 @@ void ChassisC::SolveInverseKinematics()
 /**
  * @brief 使用遥控器输入更新底盘的目标速度和加速度
  */
-void ChassisC::UpdateAcc()
+void ChassisC::UpdateTargetAcc()
 {
     speed_updating = true;
     float delta_vel[4]; //速度差
@@ -201,7 +201,7 @@ void ChassisC::UpdateAcc()
 /**
  * @brief 使用斜坡函数更新底盘本轮循环的目标速度
  */
-void ChassisC::UpdateVel()
+void ChassisC::UpdateTargetVel()
 {
     for (uint8_t i = 0; i < 4; i++)
     {
@@ -256,7 +256,7 @@ bool ChassisC::CheckOnline()
     online_ = motors[0].CheckOnline()
         && motors[1].CheckOnline()
         && motors[2].CheckOnline()
-        && motors[3].CheckOnline()
+        && motors[3].CheckOnline();
 #ifdef WHOLE_ROBOT
         &&gimbal_online_;
 #elifdef CHASSIS_ONLY
@@ -311,9 +311,13 @@ void ChassisC::ControlLoop()
 {
     ChassisUpdate();                        // 更新四轮电机信息
     SolveForwardKinematics();               // 正解算
-    rc.UpdateRCTarget(rc_target_vel, &mode); // 更新遥控器输入
-    UpdateAcc();                            // 根据遥控器输入，计算目标加速度
-    UpdateVel();                            // 使用斜坡函数更新目标速度
+
+#ifdef CHASSIS_ONLY
+    rc.UpdateRCTarget(rc_target_vel, &chassis_motion_mode_); // 更新遥控器输入
+#endif
+
+    UpdateTargetAcc();                            // 根据遥控器输入，计算目标加速度
+    UpdateTargetVel();                            // 使用斜坡函数更新目标速度
     SolveInverseKinematics();               // 逆解算
     for (uint8_t i = 0; i < 4; i++)
     {
