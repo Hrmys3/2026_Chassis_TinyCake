@@ -5,6 +5,8 @@
 #ifndef REMOTEC_HPP
 #define REMOTEC_HPP
 
+#ifdef CHASSIS_ONLY
+
 #include <cctype>
 #include "usartio.hpp"
 
@@ -123,5 +125,7 @@ private:
     bool online = false;
     uint32_t times = 1919810;
 };
+
+#endif
 
 #endif // REMOTEC_HPP

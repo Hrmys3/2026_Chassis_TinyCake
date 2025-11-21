@@ -47,7 +47,7 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef* hcan)
     uint8_t             rx_data[8];
     HAL_CAN_GetRxMessage(hcan, CAN_RX_FIFO0, &rx_message, rx_data);
     uint32_t ID = rx_message.StdId;
-    if (hcan->Instance == CAN2)
+    if (hcan->Instance == CAN1)
     {
         chassis.GetGimbalCmd(ID, rx_data);
     }

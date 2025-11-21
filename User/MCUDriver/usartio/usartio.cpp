@@ -12,7 +12,9 @@
  */
 void USARTIO_DriverInit()
 {
+#if defined（CHASSIS_ONLY）
     chassis.rc.open();
+#endif
 }
 
 /**
@@ -31,7 +33,10 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef* huart, uint16_t Size)
  */
 void HAL_UART_RxCpltCallback(UART_HandleTypeDef* huart)
 {
+#ifdef CHASSIS_ONLY
+    // usart_printf("11\r\n"); OK
     chassis.rc.rxCallback(huart);
+    #endif
 }
 
 /**

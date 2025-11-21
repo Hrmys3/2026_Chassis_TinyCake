@@ -256,10 +256,10 @@ bool ChassisC::CheckOnline()
     online_ = motors[0].CheckOnline()
         && motors[1].CheckOnline()
         && motors[2].CheckOnline()
-        && motors[3].CheckOnline();
+        && motors[3].CheckOnline()
 #ifdef WHOLE_ROBOT
         &&gimbal_online_;
-#elifdef CHASSIS_ONLY
+#elif defined CHASSIS_ONLY
         && rc.CheckOnline();
 #endif
     return online_;

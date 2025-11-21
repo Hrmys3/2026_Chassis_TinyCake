@@ -9,8 +9,8 @@
 #include "remotec.hpp"
 
 // TODO: 根据需要调整
-#define CHASSIS_ONLY
-// #define WHOLE_ROBOT
+// #define CHASSIS_ONLY
+#define WHOLE_ROBOT
 
 #define CHASSIS_KP          150.0f
 #define CHASSIS_KI          1.0f
@@ -90,7 +90,7 @@ private:
     float pih_agl = 0; //云台pitch轴角度
 
     // TODO: 根据实际做更改！！！
-    eSolveDir chassis_type = MECANUM_WHEEL;
+    eSolveDir chassis_type = OMNI_WHEEL;
 
     // TODO: 根据实际做更改！！！
     float wheel_r_  = 1; //轮子半径，单位m

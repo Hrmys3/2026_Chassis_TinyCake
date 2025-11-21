@@ -44,8 +44,11 @@ protected:
     uint8_t    rx_buf[255] = {0};
 };
 
-#endif
+
 
 void USARTIO_DriverInit();
 
+
+
+#endif
 #endif //USARTIO_HPP
